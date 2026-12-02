@@ -30,7 +30,7 @@ export const featured = [
   { repo: 'tiennm99dev/rubik', title: 'Rubik', blurb: 'A Rubik’s cube in the browser.', stack: ['three.js', 'Svelte 5', 'Vite'], tags: ['three.js', 'Svelte'], href: 'https://tiennm99dev.github.io/rubik' },
   { repo: 'tiennm99dev/tilt-maze', title: 'Tilt Maze', blurb: 'Device-tilt 3D maze with physics.', stack: ['three.js', 'Rapier'], tags: ['three.js'], href: 'https://tiennm99dev.github.io/tilt-maze' },
   { repo: 'tiennm99/tiennm99bot', title: 'tiennm99bot', blurb: 'Plug-and-play Telegram bot framework: games, cron jobs, paper trading.', stack: ['Go', 'Coolify', 'MongoDB Atlas'], tags: ['Go', 'Bots'], href: 'https://t.me/tiennm99bot' },
-  { repo: 'tiennm99/store-scraper-bot', title: 'Store Scraper Bot', blurb: 'Telegram bot that tracks app updates on the App Store and Google Play. Built in Java 21, then ported to Node.js on Vercel.', stack: ['Node.js', 'Vercel', 'Upstash Redis'], tags: ['Bots'], href: 'https://store-scraper-bot.vercel.app' },
+  { repo: 'tiennm99/store-scraper-bot', title: 'Store Scraper Bot', blurb: 'Telegram bot that tracks app updates on the App Store and Google Play. Built in Java 21, then ported to Node.js on Vercel.', stack: ['Node.js', 'Vercel', 'Upstash Redis'], tags: ['Bots'], href: 'https://t.me/MiTiStoreScraperBot' },
   { repo: 'tiennm99/vngeoguessr', title: 'VN GeoGuessr', blurb: 'GeoGuessr for Vietnam.', stack: ['Next.js', 'Mapillary', 'Turf.js'], tags: [], href: 'https://vngeoguessr.vercel.app' },
   { repo: 'tiennm99/ghglance', title: 'ghglance', blurb: 'GitHub profile cards rendered as SVG, also as a GitHub Action.', stack: ['Go', 'SVG', 'GitHub Action'], tags: ['Go'], href: 'https://ghglance.miti99.dev' },
 ];
