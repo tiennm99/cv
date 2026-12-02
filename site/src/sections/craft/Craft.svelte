@@ -21,8 +21,8 @@
 
   const zingplay = profile.experience[0];
   const pick = (/** @type {string} */ needle) => zingplay?.highlights.find(item => item.text.includes(needle))?.text ?? '';
-  const forensics = pick('thread dumps');
-  const quality = pick('packet handlers');
+  const forensics = pick('jstack');
+  const quality = pick('ArchUnit');
 
   let active = $state('');
   /** @type {'tour' | 'manual' | 'free'} */

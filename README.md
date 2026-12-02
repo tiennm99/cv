@@ -4,57 +4,57 @@
 
 [Website](https://tiennm99.github.io/cv/) · [Show-off version](https://tiennm99.github.io/cv/show-off/) · [PDF](https://tiennm99.github.io/cv/miti99.pdf) · [llms.txt](https://tiennm99.github.io/cv/llms.txt)
 
-**Senior Java Software Engineer | Real-Time Backends**
+**Senior Java Backend Engineer | Real-Time Multiplayer Game Servers**
 
 Ho Chi Minh City, Vietnam · [tiennm99@outlook.com](mailto:tiennm99@outlook.com) · [miti99.com](https://miti99.com/) · [LinkedIn](https://linkedin.com/in/miti99) · [GitHub](https://github.com/tiennm99)
 
 ## Experience
 
-### Senior Software Engineer — ZingPlay Game Studios, VNG Corp.
+### Senior Software Engineer (joined as a university intern) — ZingPlay Game Studios, VNG Corp.
 
 *Jul 2020 – present · HCMC, Vietnam*
 
-Progressed from an entry-level game programmer to Senior Software Engineer, building and maintaining Java backends for multiplayer games since 2020. Work with client developers, QA, release teams, and product stakeholders to deliver and support live games.
+Main server engineer for two live multiplayer games. Write proposals and incident post-mortems for leadership, interview backend candidates, and work with client, QA, and ops teams.
 
-- Developed gameplay, battle synchronization, matchmaking, payments, and admin tools for [Chaos Age 2](https://play.google.com/store/apps/details?id=vn.zps.tl2) as a primary Java backend contributor, using Java 21, Netty, Vert.x, Couchbase, Redis, and Kafka.
-- Diagnosed and fixed production concurrency issues; maintained gameplay events, payment integrations, configuration, and metrics for [Burkozel](https://play.google.com/store/apps/details?id=zps.games.burkozel), [Show](https://play.google.com/store/apps/details?id=zps.games.show), and [Sky Garden](https://play.google.com/store/apps/details?id=vn.kvtm.js).
-- Investigated high CPU usage and memory pressure using JVM thread dumps, heap analysis, and GC logs; built load-testing tools to reproduce game-server workloads.
-- Built reusable packet handlers and gameplay modules; added JUnit 5 and Mockito tests for gameplay and payments, Docker-based local dependencies, and Gradle/GitLab CI delivery pipelines.
-- Created an internal Claude Code plugin and skill marketplace with Java server scaffolding guidance to standardize packet-handler generation and AI-assisted development.
+- Owned the [Chaos Age 2](https://play.google.com/store/apps/details?id=vn.zps.tl2) server as its only main server coder (strategy game, launched 2025): built clans, clan wars, matchmaking, quests, battle pass, and payments, plus server-side battle validation against cheating ported from the client's battle logic; shipped server builds 20 through 37. Proposed and carried out its Java 8 to 21 upgrade, and moved it to Netty for client sockets and Vert.x for HTTP after trialling Spring Boot and Micronaut, on Couchbase, Redis, and Kafka.
+- Took over the [Sky Garden](https://play.google.com/store/apps/details?id=vn.kvtm.js) backend for VN, SEA, and US in 2025: built the Tet 2026 event server and a booster system, and maintained its Apple IAP, Google Play, and web-payment integrations. Fixed a deadlock and a reconnect bug in [Burkozel](https://play.google.com/store/apps/details?id=zps.games.burkozel), and supported [Show](https://play.google.com/store/apps/details?id=zps.games.show).
+- Rebuilt Chaos Age 2 matchmaking around in-memory Elo buckets replacing 5–20 Couchbase N1QL queries per search. Investigated production memory and concurrency faults with jstack, heap dumps, Native Memory Tracking, and memory-capped Docker repros comparing G1 and ZGC; built load-test clients that script player sessions.
+- Built GitLab CI pipelines for server and Android client builds, later a reusable CI template; moved builds to Gradle Kotlin DSL and to Amazon Corretto for JDK licensing compliance, enforced architecture rules with ArchUnit, and built dbt models on ClickHouse for retention and revenue analytics.
+- Built an internal Claude Code plugin marketplace of server-development skills (scaffolding, handlers, module templates), recommended AI coding practices to the team, and used Claude Code with the Serena MCP to remove Guice from a production server.
 
 ## Projects
 
-### [Store Scraper Bot](https://github.com/tiennm99/store-scraper-bot)
+### [Nối từ](https://github.com/tiennm99/noitu)
 
-*Nov 2025 – present*
+*Sep 2026 – present*
 
-Telegram bot that tracks app updates on the Apple App Store and Google Play.
+Real-time Vietnamese word-chain game (bot or 2–4 players): Go WebSocket server, SvelteKit client.
 
-- Built the [original Java 21 implementation](https://github.com/tiennm99/store-scraper-bot/tree/e794000df38c35d3e1a9aa0545d4573a2298a8a9) with MongoDB, command-based handlers, reusable repositories, Gradle, Docker Compose, and JUnit scraper tests. Ported it to Node.js on Vercel with Upstash Redis, Vercel Cron, and GitHub Actions.
-
-### [Gomoku](https://github.com/tiennm99dev/gomoku)
-
-*2026*
-
-Multiplayer Gomoku game with a Go WebSocket server, Protocol Buffers messages, and a Phaser client.
-
-- Implemented server-side move validation, win detection, player and spectator modes, and a minimax AI with alpha-beta pruning. Added game, lobby, and codec tests, Docker Compose, and GitHub Actions for vet, tests, and builds.
+- Built an authoritative Go server with one rule engine for bot and online play, Protocol Buffers checked by shared Go/JS fixtures, and reconnect grace; CI runs go test -race, govulncheck, Vitest, and Playwright.
 
 ### [tiennm99bot](https://github.com/tiennm99/tiennm99bot)
 
-*May 2026 – present*
+*Apr 2026 – present*
 
-Modular Go Telegram bot framework deployed to AWS Lambda with AWS SAM.
+Modular Go Telegram bot (games, schedules, paper trading) on Coolify and MongoDB Atlas.
 
-- Built pluggable Firestore and DynamoDB storage providers and rate-limited AI integrations. Added 53 Go test files covering modules, storage, and rate limiting, plus GitHub Actions CI and OIDC-authenticated AWS deployments.
+- Migrated it from AWS Lambda to a self-hosted container, with a DynamoDB-to-MongoDB migrator and per-key locks against cron races; CI runs 132 Go test files with -race and Testcontainers.
+
+### [Store Scraper Bot](https://github.com/tiennm99/store-scraper-bot)
+
+*Oct 2025 – present*
+
+Telegram bot that tracks app updates on the Apple App Store and Google Play.
+
+- Built the [original Java 21 implementation](https://github.com/tiennm99/store-scraper-bot/tree/e794000df38c35d3e1a9aa0545d4573a2298a8a9) with MongoDB, Gradle, Docker Compose, and JUnit scraper tests, then ported it to Node.js on Vercel with Upstash Redis and Vercel Cron.
 
 ## Skills
 
-- **Languages:** Java, Go, JavaScript/TypeScript, Shell
-- **Frameworks & Libraries:** Netty, Vert.x, Spring Boot, WebSocket, Cocos2d-x, Godot
-- **Data & Messaging:** Couchbase, Redis, MySQL, Kafka, ClickHouse
-- **Infrastructure & DevOps:** Docker, Linux, GitLab CI, GitHub Actions, AWS Lambda/SAM, Cloudflare Workers, Vercel
-- **Testing & Engineering:** JUnit 5, Mockito, unit testing, code review, production debugging, CI/CD, OOP, design patterns, event-driven architecture, AI-assisted development
+- **Languages:** Java, Go, Kotlin, JavaScript, SQL, Shell
+- **Frameworks & Libraries:** Netty, Vert.x, Spring Boot, WebSocket, Protocol Buffers, FlatBuffers, SvelteKit
+- **Data & Messaging:** Couchbase, Redis, MongoDB, MySQL, Kafka, ClickHouse, dbt
+- **Infrastructure & DevOps:** Docker, Linux, Gradle, GitLab CI, GitHub Actions, Grafana, Cloudflare Workers, Vercel
+- **Testing & Engineering:** JUnit 5, Mockito, ArchUnit, GC tuning, concurrency debugging, AI-assisted development
 
 ## Education
 

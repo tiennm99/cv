@@ -37,7 +37,7 @@ describe('public profile', () => {
   it('builds social URLs and splits skills', () => {
     expect(profile.socials).toContainEqual({ network: 'GitHub', username: 'tiennm99', url: 'https://github.com/tiennm99' });
     expect(profile.socials).toContainEqual({ network: 'LinkedIn', username: 'miti99', url: 'https://www.linkedin.com/in/miti99' });
-    expect(profile.skills[0]).toEqual({ label: 'Languages', items: ['Java', 'Go', 'JavaScript/TypeScript', 'Shell'] });
+    expect(profile.skills[0]).toEqual({ label: 'Languages', items: ['Java', 'Go', 'Kotlin', 'JavaScript', 'SQL', 'Shell'] });
   });
 
   it('turns Markdown links into text plus links', () => {
@@ -45,8 +45,8 @@ describe('public profile', () => {
       text: 'Built Gomoku in Go',
       links: [{ label: 'Gomoku', url: 'https://github.com/tiennm99dev/gomoku' }],
     });
-    expect(profile.projects[0].name).toBe('Store Scraper Bot');
-    expect(profile.projects[0].url).toBe('https://github.com/tiennm99/store-scraper-bot');
+    expect(profile.projects[0].name).toBe('Nối từ');
+    expect(profile.projects[0].url).toBe('https://github.com/tiennm99/noitu');
     expect(profile.experience[0].highlights[0].links[0].label).toBe('Chaos Age 2');
   });
 

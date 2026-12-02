@@ -24,20 +24,20 @@
  */
 
 /** The ZingPlay forensics sentence, quoted for the three JVM tools. */
-const FORENSICS = 'Investigated high CPU usage and memory pressure using JVM thread dumps, heap analysis, and GC logs…';
+const FORENSICS = '…Investigated production memory and concurrency faults with jstack, heap dumps, Native Memory Tracking, and memory-capped Docker repros comparing G1 and ZGC…';
 
 /** @type {Command[]} */
 export const COMMANDS = [
   {
     name: 'threads',
     title: 'Thread dumps',
-    source: FORENSICS.replace('JVM thread dumps', '*JVM thread dumps*'),
+    source: FORENSICS.replace('jstack', '*jstack*'),
     nodes: ['jvm', 'netty', 'handler', 'gameplay'],
     tags: { jvm: 'thread dumps' },
     sig: 'threads',
     lines: [
-      { kind: 'cmt', text: 'symptom: high CPU usage' },
-      { kind: 'step', text: 'take *JVM thread dumps*, a few in a row' },
+      { kind: 'cmt', text: 'symptom: a stuck or racing thread' },
+      { kind: 'step', text: 'take thread dumps with *jstack*, a few in a row' },
       { kind: 'step', text: 'group the threads by state and by stack' },
       { kind: 'step', text: 'frames that stay busy across dumps mark the hot path' },
       { kind: 'step', text: 'follow the stack back to the code that owns it' },
@@ -46,59 +46,59 @@ export const COMMANDS = [
   },
   {
     name: 'heap',
-    title: 'Heap analysis',
-    source: FORENSICS.replace('heap analysis', '*heap analysis*'),
+    title: 'Heap dumps',
+    source: FORENSICS.replace('heap dumps', '*heap dumps*'),
     nodes: ['jvm'],
     tags: { jvm: 'heap dump' },
     sig: 'heap',
     lines: [
       { kind: 'cmt', text: 'symptom: memory pressure' },
       { kind: 'step', text: 'capture a *heap dump* from the JVM' },
-      { kind: 'step', text: 'run *heap analysis*: dominators, retained size' },
+      { kind: 'step', text: 'read the *heap dump*: dominators, retained size' },
       { kind: 'step', text: 'look for objects that outlive their purpose' },
       { kind: 'ok', text: 'release the reference, compare the next heap' },
     ],
   },
   {
     name: 'gc',
-    title: 'GC logs',
-    source: FORENSICS.replace('GC logs', '*GC logs*'),
+    title: 'G1 vs ZGC',
+    source: FORENSICS.replace('memory-capped Docker repros comparing G1 and ZGC', '*memory-capped Docker repros* comparing *G1* and *ZGC*'),
     nodes: ['jvm'],
-    tags: { jvm: 'GC logs' },
+    tags: { jvm: 'G1 · ZGC' },
     sig: 'gc',
     lines: [
-      { kind: 'cmt', text: 'read the collector’s own diary' },
-      { kind: 'step', text: 'turn on and collect the *GC logs*' },
-      { kind: 'step', text: 'line the pauses up against the symptom window' },
-      { kind: 'step', text: 'tell allocation churn apart from a real leak' },
-      { kind: 'ok', text: 'change one thing, read the logs again' },
+      { kind: 'cmt', text: 'reproduce it where memory is scarce' },
+      { kind: 'step', text: 'run the server in a *memory-capped Docker* container' },
+      { kind: 'step', text: 'track native memory with *Native Memory Tracking*' },
+      { kind: 'step', text: 'run the same load under *G1*, then under *ZGC*' },
+      { kind: 'ok', text: 'compare, change one thing, run again' },
     ],
   },
   {
     name: 'loadtest',
     title: 'Load testing',
-    source: '…built *load-testing tools* to reproduce game-server workloads.',
+    source: '…built *load-test clients* that script player sessions.',
     nodes: ['load', 'client', 'netty'],
     tags: { load: 'reproduce' },
     lines: [
       { kind: 'cmt', text: 'reproduce the workload, then measure' },
-      { kind: 'step', text: 'build *load-testing tools* for the game server' },
-      { kind: 'step', text: 'script client sessions that reproduce game-server workloads' },
+      { kind: 'step', text: 'build *load-test clients* for the game server' },
+      { kind: 'step', text: 'script player sessions that reproduce the workload' },
       { kind: 'step', text: 'drive the server, watch threads and heap' },
       { kind: 'ok', text: 'the same workload, ready to run again' },
     ],
   },
   {
     name: 'tests',
-    title: 'JUnit 5 + Mockito',
-    source: '…added *JUnit 5* and *Mockito* tests for gameplay and payments, Docker-based local dependencies, and Gradle/GitLab CI delivery pipelines.',
+    title: 'CI + ArchUnit',
+    source: 'Built *GitLab CI* pipelines for server and Android client builds, later a reusable CI template; moved builds to *Gradle* Kotlin DSL…, enforced architecture rules with *ArchUnit*…',
     nodes: ['handler', 'gameplay'],
-    tags: { gameplay: 'JUnit 5 · Mockito' },
+    tags: { gameplay: 'ArchUnit' },
     lines: [
-      { kind: 'cmt', text: 'keep the fixes fixed' },
-      { kind: 'step', text: '*JUnit 5* and *Mockito* tests for gameplay and payments' },
-      { kind: 'step', text: '*Docker*-based local dependencies' },
-      { kind: 'ok', text: 'delivery pipelines in *Gradle* and *GitLab CI*' },
+      { kind: 'cmt', text: 'keep the structure honest' },
+      { kind: 'step', text: 'server and Android client pipelines in *GitLab CI*, then a reusable template' },
+      { kind: 'step', text: 'builds in *Gradle* Kotlin DSL' },
+      { kind: 'ok', text: 'architecture rules checked by *ArchUnit*' },
     ],
   },
   {

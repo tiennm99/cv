@@ -28,8 +28,8 @@ const store = name => games.find(game => game.name === name)?.store ?? null;
 /** Chaos Age 2: systems owned and the stack, from the first yml highlight. */
 export const chaos = {
   store: store('Chaos Age 2'),
-  role: 'Primary Java backend contributor',
-  systems: ['Gameplay', 'Battle synchronization', 'Matchmaking', 'Payments', 'Admin tools'],
+  role: 'Only main server coder',
+  systems: ['Clans & clan wars', 'Matchmaking', 'Quests & battle pass', 'Payments', 'Battle validation'],
   stack: [
     { k: 'Runtime', v: 'Java 21' },
     { k: 'Network', v: 'Netty · Vert.x' },
@@ -42,9 +42,9 @@ export const chaos = {
 /** Burkozel, Show, Sky Garden plus the production forensics work. */
 export const live = {
   games: games.filter(game => game.name !== 'Chaos Age 2'),
-  lead: 'Diagnosed and fixed production concurrency issues.',
-  duties: ['Gameplay events', 'Payment integrations', 'Configuration', 'Metrics'],
-  forensics: ['JVM thread dumps', 'Heap analysis', 'GC logs', 'Load-testing tools'],
+  lead: 'Took over the Sky Garden backend; diagnosed Burkozel faults.',
+  duties: ['Tet 2026 event server', 'Booster system', 'Payment integrations', 'Live support'],
+  forensics: ['jstack', 'Heap dumps', 'Native Memory Tracking', 'Load-test clients'],
   line: liveLine,
   forensicsLine,
 };
@@ -52,18 +52,18 @@ export const live = {
 /** Delivery path from code to CI, from the fourth yml highlight. */
 export const quality = {
   stations: [
-    { tool: 'Packet handlers', note: 'Reusable handlers and gameplay modules' },
-    { tool: 'JUnit 5 + Mockito', note: 'Tests for gameplay and payments' },
-    { tool: 'Docker', note: 'Local dependencies' },
-    { tool: 'Gradle', note: 'Builds' },
-    { tool: 'GitLab CI', note: 'Delivery pipelines' },
+    { tool: 'GitLab CI', note: 'Server and Android client pipelines, then a reusable template' },
+    { tool: 'Gradle', note: 'Kotlin DSL builds' },
+    { tool: 'Corretto', note: 'JDK licensing compliance' },
+    { tool: 'ArchUnit', note: 'Architecture rules' },
+    { tool: 'dbt', note: 'ClickHouse analytics' },
   ],
   line: qualityLine,
 };
 
 /** The internal Claude Code marketplace, from the fifth yml highlight. */
 export const ai = {
-  facts: ['Plugins and skills', 'Java server scaffolding guidance', 'Standard packet-handler generation'],
+  facts: ['Plugin marketplace', 'Server-development skills', 'AI coding practices for the team'],
   line: aiLine,
 };
 
