@@ -115,9 +115,9 @@ const WRITING = 'writing';
 
 /** Extra cross-links for skills the shared map does not cover (brief project stacks, yml AI text). */
 const extraLinks = {
-  'Svelte 5': ['tiennm99/rplace', 'tiennm99dev/rubik'].map(projectAnchor),
-  'three.js': ['tiennm99dev/rubik', 'tiennm99dev/tilt-maze'].map(projectAnchor),
-  Phaser: [projectAnchor('tiennm99dev/gomoku')],
+  'Svelte 5': ['tiennm99/rplace', 'mtstd/rubik'].map(projectAnchor),
+  'three.js': ['mtstd/rubik', 'mtstd/tilt-maze'].map(projectAnchor),
+  Phaser: [projectAnchor('tiennm99/gomoku')],
   Hono: [projectAnchor('tiennm99/rplace')],
   SQLite: [projectAnchor('tiennm99/noitu')],
   'MongoDB Atlas': [projectAnchor('tiennm99/tiennm99bot')],

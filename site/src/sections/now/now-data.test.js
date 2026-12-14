@@ -15,7 +15,7 @@ const repo = (fullName, pushedAt, extra = {}) => {
 /** @type {import('../../lib/content.js').Featured[]} */
 const curated = [
   { repo: 'tiennm99/awesome-ai-dev-tools', title: 'A', blurb: 'Ranking.', stack: ['Go'], tags: [], href: null },
-  { repo: 'tiennm99dev/gomoku', title: 'G', blurb: 'Gomoku.', stack: ['Go', 'WebSocket'], tags: [], href: null },
+  { repo: 'tiennm99/gomoku', title: 'G', blurb: 'Gomoku.', stack: ['Go', 'WebSocket'], tags: [], href: null },
   { repo: 'tiennm99/noitu', title: 'N', blurb: 'Word chain.', stack: ['Go', 'SvelteKit'], tags: [], href: null },
 ];
 
@@ -34,22 +34,22 @@ describe('now helpers', () => {
       repo('tiennm99/awesome-ai-dev-tools', '2026-11-14T01:00:00Z'),
       repo('tiennm99/grasscutter-docker', '2026-11-13T00:00:00Z'),
       repo('tiennm99/noitu', '2026-11-01T00:00:00Z'),
-      repo('tiennm99dev/gomoku', '2026-11-10T00:00:00Z'),
+      repo('tiennm99/gomoku', '2026-11-10T00:00:00Z'),
       repo('tiennm99/sokoban', '2026-10-01T00:00:00Z', { language: 'Svelte' }),
     ], curated);
     expect(rows.map(row => row.name)).toEqual(['gomoku', 'noitu', 'sokoban']);
-    expect(rows[0]).toMatchObject({ tag: 'Go', desc: 'Gomoku.', key: 'tiennm99dev/gomoku' });
+    expect(rows[0]).toMatchObject({ tag: 'Go', desc: 'Gomoku.', key: 'tiennm99/gomoku' });
     expect(rows[2]).toMatchObject({ tag: 'Svelte', desc: 'desc' });
   });
 
   it('falls back to featured rows with no dates', () => {
     const rows = featuredRows(curated, 2);
     expect(rows).toHaveLength(2);
-    expect(rows[1]).toMatchObject({ owner: 'tiennm99dev', name: 'gomoku', pushedAt: null, tag: 'Go' });
+    expect(rows[1]).toMatchObject({ owner: 'tiennm99', name: 'gomoku', pushedAt: null, tag: 'Go' });
   });
 
   it('builds the ticker from the featured set and adds live stars', () => {
-    const live = repo('tiennm99dev/gomoku', '2026-11-10T00:00:00Z', { stars: 3 });
+    const live = repo('tiennm99/gomoku', '2026-11-10T00:00:00Z', { stars: 3 });
     const items = tickerItems(curated, new Map([[live.fullName, live]]));
     expect(items.map(item => item.name)).toEqual(['awesome-ai-dev-tools', 'gomoku', 'noitu']);
     expect(items[1]).toMatchObject({ stars: 3, pushedAt: live.pushedAt, tags: ['Go', 'WebSocket'] });

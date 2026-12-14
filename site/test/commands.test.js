@@ -23,7 +23,7 @@ describe('commands', () => {
     expect(filterCommands(commands, '')).toHaveLength(commands.length);
     expect(filterCommands(commands, 'cv')[0].action).toBe('download-cv');
     expect(filterCommands(commands, 'theme')[0].action).toBe('toggle-theme');
-    expect(filterCommands(commands, 'gomoku')[0].hint).toBe('tiennm99dev/gomoku');
+    expect(filterCommands(commands, 'gomoku')[0].hint).toBe('tiennm99/gomoku');
     expect(filterCommands(commands, 'zzzz')).toEqual([]);
     expect(filterCommands(commands, 'zingplay')[0].action).toBe('jump:experience');
     expect(filterCommands(commands, 'thesis')[0].action).toBe('jump:timeline');

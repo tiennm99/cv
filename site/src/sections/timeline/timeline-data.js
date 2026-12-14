@@ -70,8 +70,8 @@ const EXTRAS = {
   '2026-08': { links: [{ label: 'github.com/tiennm99dev', href: links.githubOrg, external: true }] },
   2026: {
     links: [
-      { label: 'Gomoku', href: `#${projectAnchor('tiennm99dev/gomoku')}` },
-      { label: 'Rubik', href: `#${projectAnchor('tiennm99dev/rubik')}` },
+      { label: 'Gomoku', href: `#${projectAnchor('tiennm99/gomoku')}` },
+      { label: 'Rubik', href: `#${projectAnchor('mtstd/rubik')}` },
       { label: 'Nối từ', href: `#${projectAnchor('tiennm99/noitu')}` },
       { label: 'rplace', href: `#${projectAnchor('tiennm99/rplace')}` },
       { label: 'AI dev tools ranking', href: `#${projectAnchor('tiennm99/awesome-ai-dev-tools')}` },

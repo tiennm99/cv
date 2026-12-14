@@ -41,9 +41,9 @@ describe('public profile', () => {
   });
 
   it('turns Markdown links into text plus links', () => {
-    expect(richText('Built [Gomoku](https://github.com/tiennm99dev/gomoku) in Go')).toEqual({
+    expect(richText('Built [Gomoku](https://github.com/tiennm99/gomoku) in Go')).toEqual({
       text: 'Built Gomoku in Go',
-      links: [{ label: 'Gomoku', url: 'https://github.com/tiennm99dev/gomoku' }],
+      links: [{ label: 'Gomoku', url: 'https://github.com/tiennm99/gomoku' }],
     });
     expect(profile.projects[0].name).toBe('Nối từ');
     expect(profile.projects[0].url).toBe('https://github.com/tiennm99/noitu');

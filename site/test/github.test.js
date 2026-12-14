@@ -25,7 +25,7 @@ const BODIES = {
   [USER_URL]: { login: 'tiennm99', name: 'Tien', bio: 'A developer wants to be magician', followers: 10, public_repos: 3, created_at: '2018-05-01T00:00:00Z', avatar_url: 'https://avatars.example/u', html_url: 'https://github.com/tiennm99' },
   [USER_REPOS]: [rawRepo('tiennm99/a', { stargazers_count: 4, pushed_at: '2026-03-01T00:00:00Z' }), rawRepo('tiennm99/fork', { fork: true, stargazers_count: 100, language: 'C' })],
   [USER_REPOS_2]: [rawRepo('tiennm99/old', { archived: true, stargazers_count: 2, language: 'Java' })],
-  [ORG_REPOS]: [rawRepo('tiennm99dev/gomoku', { stargazers_count: 1, language: 'JavaScript', pushed_at: '2026-05-01T00:00:00Z' })],
+  [ORG_REPOS]: [rawRepo('tiennm99/gomoku', { stargazers_count: 1, language: 'JavaScript', pushed_at: '2026-05-01T00:00:00Z' })],
 };
 
 /** In-memory Storage. */
@@ -65,8 +65,8 @@ describe('github helpers', () => {
     const data = derive(null, repos);
     expect(data.totals).toEqual({ stars: 7, repos: 3 });
     expect(data.languages).toEqual([{ name: 'Go', count: 1 }, { name: 'Java', count: 1 }, { name: 'JavaScript', count: 1 }]);
-    expect(data.recent.map(repo => repo.fullName)).toEqual(['tiennm99dev/gomoku', 'tiennm99/a', 'tiennm99/old']);
-    expect(data.byName.get('tiennm99dev/gomoku')?.stars).toBe(1);
+    expect(data.recent.map(repo => repo.fullName)).toEqual(['tiennm99/gomoku', 'tiennm99/a', 'tiennm99/old']);
+    expect(data.byName.get('tiennm99/gomoku')?.stars).toBe(1);
   });
 });
 

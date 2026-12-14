@@ -24,11 +24,11 @@ export const positioning = {
 /** @type {Featured[]} */
 export const featured = [
   { repo: 'tiennm99/awesome-ai-dev-tools', title: 'Awesome AI Dev Tools', blurb: 'Daily-refreshed ranking of AI developer tools with star-history charts.', stack: ['Go', 'GitHub Actions', 'Cloudflare Pages'], tags: ['Go', 'Edge'], href: 'https://awesome-ai-dev-tools.pages.dev' },
-  { repo: 'tiennm99dev/gomoku', title: 'Gomoku', blurb: 'Multiplayer Gomoku with a Go WebSocket server, Protocol Buffers messages and a minimax AI with alpha-beta pruning.', stack: ['Go', 'WebSocket', 'Protobuf', 'Phaser'], tags: ['Go', 'Real-time'], href: null },
+  { repo: 'tiennm99/gomoku', title: 'Gomoku', blurb: 'Multiplayer Gomoku with a Go WebSocket server, Protocol Buffers messages and a minimax AI with alpha-beta pruning.', stack: ['Go', 'WebSocket', 'Protobuf', 'Phaser'], tags: ['Go', 'Real-time'], href: null },
   { repo: 'tiennm99/noitu', title: 'Nối từ', blurb: 'Vietnamese word-chain game: play a bot or 2-4 players online.', stack: ['Go', 'SvelteKit', 'Protobuf', 'WebSocket', 'SQLite'], tags: ['Go', 'Real-time', 'Svelte'], href: 'https://noitu.miti99.dev' },
   { repo: 'tiennm99/rplace', title: 'rplace', blurb: 'Collaborative real-time canvas on the edge.', stack: ['Svelte 5', 'Hono', 'Cloudflare Workers', 'Durable Objects'], tags: ['Real-time', 'Svelte', 'Edge'], href: 'https://rplace.tiennm99.workers.dev' },
-  { repo: 'tiennm99dev/rubik', title: 'Rubik', blurb: 'A Rubik’s cube in the browser.', stack: ['three.js', 'Svelte 5', 'Vite'], tags: ['three.js', 'Svelte'], href: 'https://tiennm99dev.github.io/rubik' },
-  { repo: 'tiennm99dev/tilt-maze', title: 'Tilt Maze', blurb: 'Device-tilt 3D maze with physics.', stack: ['three.js', 'Rapier'], tags: ['three.js'], href: 'https://tiennm99dev.github.io/tilt-maze' },
+  { repo: 'mtstd/rubik', title: 'Rubik', blurb: 'A Rubik’s cube in the browser.', stack: ['three.js', 'Svelte 5', 'Vite'], tags: ['three.js', 'Svelte'], href: 'https://mtstd.github.io/rubik' },
+  { repo: 'mtstd/tilt-maze', title: 'Tilt Maze', blurb: 'Device-tilt 3D maze with physics.', stack: ['three.js', 'Rapier'], tags: ['three.js'], href: 'https://mtstd.github.io/tilt-maze' },
   { repo: 'tiennm99/tiennm99bot', title: 'tiennm99bot', blurb: 'Plug-and-play Telegram bot framework: games, cron jobs, paper trading.', stack: ['Go', 'Coolify', 'MongoDB Atlas'], tags: ['Go', 'Bots'], href: 'https://t.me/tiennm99bot' },
   { repo: 'tiennm99/store-scraper-bot', title: 'Store Scraper Bot', blurb: 'Telegram bot that tracks app updates on the App Store and Google Play. Built in Java 21, then ported to Node.js on Vercel.', stack: ['Node.js', 'Vercel', 'Upstash Redis'], tags: ['Bots'], href: 'https://t.me/MiTiStoreScraperBot' },
   { repo: 'tiennm99/vngeoguessr', title: 'VN GeoGuessr', blurb: 'GeoGuessr for Vietnam.', stack: ['Next.js', 'Mapillary', 'Turf.js'], tags: [], href: 'https://vngeoguessr.vercel.app' },
@@ -91,11 +91,11 @@ export const timeline = [
  */
 export const crossLinks = {
   Java: [anchors.chaosAge, anchors.thesis, projectAnchor('tiennm99/store-scraper-bot')],
-  Go: ['tiennm99dev/gomoku', 'tiennm99/noitu', 'tiennm99/tiennm99bot', 'tiennm99/awesome-ai-dev-tools', 'tiennm99/ghglance'].map(projectAnchor),
+  Go: ['tiennm99/gomoku', 'tiennm99/noitu', 'tiennm99/tiennm99bot', 'tiennm99/awesome-ai-dev-tools', 'tiennm99/ghglance'].map(projectAnchor),
   JavaScript: ['tiennm99/store-scraper-bot', 'tiennm99/rplace', 'tiennm99/vngeoguessr'].map(projectAnchor),
   Netty: [anchors.chaosAge, anchors.thesis],
   'Vert.x': [anchors.chaosAge],
-  WebSocket: [anchors.thesis, projectAnchor('tiennm99dev/gomoku'), projectAnchor('tiennm99/noitu')],
+  WebSocket: [anchors.thesis, projectAnchor('tiennm99/gomoku'), projectAnchor('tiennm99/noitu')],
   Couchbase: [anchors.chaosAge],
   Redis: [anchors.chaosAge, projectAnchor('tiennm99/store-scraper-bot')],
   Kafka: [anchors.chaosAge],
@@ -110,7 +110,7 @@ export const crossLinks = {
   dbt: [anchors.quality],
   MongoDB: [projectAnchor('tiennm99/tiennm99bot'), projectAnchor('tiennm99/store-scraper-bot')],
   SvelteKit: [projectAnchor('tiennm99/noitu')],
-  'Protocol Buffers': [projectAnchor('tiennm99/noitu'), projectAnchor('tiennm99dev/gomoku')],
+  'Protocol Buffers': [projectAnchor('tiennm99/noitu'), projectAnchor('tiennm99/gomoku')],
   'GC tuning': [anchors.liveGames, anchors.craft],
   'concurrency debugging': [anchors.liveGames, anchors.craft],
   'AI-assisted development': [anchors.ai, projectAnchor('tiennm99/awesome-ai-dev-tools')],
