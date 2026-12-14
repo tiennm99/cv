@@ -1,14 +1,13 @@
 /**
  * Live GitHub data, fetched in the visitor's browser from the public REST API.
- * Nothing here is stored in the repo. Budget: 4 requests per cold visit
- * (1 user + 2 tiennm99 repo pages + 1 tiennm99dev page), cached in localStorage
+ * Nothing here is stored in the repo. Budget: 3 requests per cold visit
+ * (1 user + 2 tiennm99 repo pages), cached in localStorage
  * for 20 minutes and revalidated with ETags.
  */
 import { readJson, writeJson } from './storage.js';
 
 export const API = 'https://api.github.com';
 export const USER = 'tiennm99';
-export const ORG = 'tiennm99dev';
 export const CACHE_KEY = 'gh:v1';
 export const TTL_MS = 20 * 60 * 1000;
 export const TIMEOUT_MS = 5000;
@@ -17,7 +16,6 @@ export const MIN_REMAINING = 4;
 const USER_URL = `${API}/users/${USER}`;
 const SEED_URLS = [
   `${API}/users/${USER}/repos?type=owner&per_page=100`,
-  `${API}/orgs/${ORG}/repos?type=public&per_page=100`,
 ];
 
 /**

@@ -18,7 +18,6 @@
 
   const tiles = [
     { label: 'GitHub', handle: '@tiennm99', note: 'Side projects', href: links.github },
-    { label: 'GitHub org', handle: '@tiennm99dev', note: 'Work in progress', href: links.githubOrg },
     { label: 'LinkedIn', handle: 'in/miti99', note: 'Career', href: links.linkedin },
     { label: 'Blog', handle: 'miti99.com', note: 'Writing since 2020', href: links.blog },
     { label: 'Link-in-bio', handle: 'iammiti99', note: 'Everything else', href: links.linkInBio },

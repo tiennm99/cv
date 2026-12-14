@@ -33,7 +33,6 @@ export function buildCommands(profile) {
   const open = [
     { id: 'open:simple', group: 'Open', label: 'Simple CV', keywords: 'plain classic resume', href: links.simpleCv },
     { id: 'open:github', group: 'Open', label: 'GitHub', hint: 'tiennm99', href: links.github },
-    { id: 'open:github-org', group: 'Open', label: 'GitHub WIP org', hint: 'tiennm99dev', href: links.githubOrg },
     { id: 'open:blog', group: 'Open', label: 'Blog', hint: 'miti99.com', href: links.blog },
     { id: 'open:linkedin', group: 'Open', label: 'LinkedIn', hint: 'miti99', href: links.linkedin },
     { id: 'open:bio', group: 'Open', label: 'Link-in-bio', keywords: 'links', href: links.linkInBio },

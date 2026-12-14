@@ -55,7 +55,7 @@
 
   const stats = $derived([
     { code: '01', label: 'Total stars', note: 'Non-fork repos, both accounts, archived included', value: gh.totals?.stars },
-    { code: '02', label: 'Public repos', note: 'Non-fork, tiennm99 + tiennm99dev', value: gh.totals?.repos },
+    { code: '02', label: 'Public repos', note: 'Non-fork, tiennm99', value: gh.totals?.repos },
     { code: '03', label: 'Followers', note: 'github.com/tiennm99', value: gh.user?.followers },
     { code: '04', label: 'Years on GitHub', note: since ? `Since ${since}` : 'Since the account opened', value: gh.user?.createdAt ? yearsSince(gh.user.createdAt.slice(0, 7)) : undefined },
   ]);
@@ -250,7 +250,7 @@
       {#each FRAME.split(' ') as word, index (index)}<span class="mask"><span class="w" class:java={word === 'Java'}>{word}</span></span> {/each}
     </p>
     <p class="aside">
-      The board counts non-fork public repos of tiennm99 and tiennm99dev, archived ones included,
+      The board counts non-fork public repos of tiennm99, archived ones included,
       fetched live from the GitHub API in your browser. Nothing on it is stored in this site.
     </p>
   </div>
@@ -258,7 +258,7 @@
   <div class="board" bind:clientWidth={boardWidth}>
     <header class="head">
       <div class="head-meta">
-        <span class="b-label">Board 09 <span aria-hidden="true">·</span> tiennm99 + tiennm99dev</span>
+        <span class="b-label">Board 09 <span aria-hidden="true">·</span> tiennm99</span>
         <div class="status">
           <span class="b-label" aria-hidden="true">Status</span>
           <span class="tile-row" aria-hidden="true">
@@ -375,7 +375,7 @@
 
     <footer class="foot">
       <div class="caption">
-        <p class="b-label src">Source · api.github.com · public, non-fork repos of tiennm99 and tiennm99dev</p>
+        <p class="b-label src">Source · api.github.com · public, non-fork repos of tiennm99</p>
         <p class="asof">{caption}</p>
       </div>
       <div class="refresh">

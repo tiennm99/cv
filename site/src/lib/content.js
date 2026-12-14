@@ -80,7 +80,6 @@ export const timeline = [
   { date: '2020-07', title: 'Joins ZingPlay', body: 'Joins ZingPlay Game Studios (VNG) through a university internship.', kind: 'work' },
   { date: '2023-06', title: 'Graduates', body: 'GPA 8.14/10, Academic Excellence Scholarship, Five Good Student Award. Thesis: Survival2D, a multiplayer battle-royale server built with Java, Netty/WebSocket, FlatBuffers, behavior-tree AI and server-side anti-cheat.', kind: 'study', anchor: 'tl-thesis' },
   { date: '2025', title: 'Blog restarts, Store Scraper Bot', body: 'The blog picks up pace again; Store Scraper Bot ships in Java, later ported to Node.js on Vercel.', kind: 'build' },
-  { date: '2026-08', title: 'tiennm99dev', body: 'Creates the tiennm99dev org for public work in progress.', kind: 'github' },
   { date: '2026', title: 'Builder year', body: 'Gomoku, Rubik, Nối từ, rplace, an AI dev tools ranking, and an internal Claude Code plugin marketplace at work.', kind: 'build' },
 ];
 
@@ -128,7 +127,6 @@ export const blog = {
 /** Public links (brief section 7). Email comes from the profile, not here. */
 export const links = {
   github: 'https://github.com/tiennm99',
-  githubOrg: 'https://github.com/tiennm99dev',
   linkedin: 'https://www.linkedin.com/in/miti99',
   blog: 'https://miti99.com/',
   linkInBio: 'https://tiennm99.github.io/iammiti99/',

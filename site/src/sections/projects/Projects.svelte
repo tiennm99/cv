@@ -460,10 +460,10 @@
                 <span class="title">{more ? `${more} more on GitHub` : 'Every other repo'}</span>
               </a>
               <p class="blurb">
-                {#if more}Counted across tiennm99 and the <a href={links.githubOrg}>tiennm99dev</a> organisation:
-                  experiments, tools and work in progress.
-                {:else}Experiments, tools and work in progress also live in the
-                  <a href={links.githubOrg}>tiennm99dev</a> organisation.{/if}
+                {#if more}Counted across <a href={links.github}>tiennm99</a>: experiments, tools and
+                  work in progress.
+                {:else}Experiments, tools and work in progress also live on
+                  <a href={links.github}>tiennm99</a>.{/if}
               </p>
             </div>
             <span class="rest-arrow" aria-hidden="true">→</span>

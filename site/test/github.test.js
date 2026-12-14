@@ -4,7 +4,6 @@ import { API, CACHE_KEY, TTL_MS, derive, loadGitHub, nextLink, toRepo } from '..
 const USER_URL = `${API}/users/tiennm99`;
 const USER_REPOS = `${API}/users/tiennm99/repos?type=owner&per_page=100`;
 const USER_REPOS_2 = `${USER_REPOS}&page=2`;
-const ORG_REPOS = `${API}/orgs/tiennm99dev/repos?type=public&per_page=100`;
 
 const rawRepo = (full, extra = {}) => ({
   full_name: full,
@@ -24,8 +23,7 @@ const rawRepo = (full, extra = {}) => ({
 const BODIES = {
   [USER_URL]: { login: 'tiennm99', name: 'Tien', bio: 'A developer wants to be magician', followers: 10, public_repos: 3, created_at: '2018-05-01T00:00:00Z', avatar_url: 'https://avatars.example/u', html_url: 'https://github.com/tiennm99' },
   [USER_REPOS]: [rawRepo('tiennm99/a', { stargazers_count: 4, pushed_at: '2026-03-01T00:00:00Z' }), rawRepo('tiennm99/fork', { fork: true, stargazers_count: 100, language: 'C' })],
-  [USER_REPOS_2]: [rawRepo('tiennm99/old', { archived: true, stargazers_count: 2, language: 'Java' })],
-  [ORG_REPOS]: [rawRepo('tiennm99/gomoku', { stargazers_count: 1, language: 'JavaScript', pushed_at: '2026-05-01T00:00:00Z' })],
+  [USER_REPOS_2]: [rawRepo('tiennm99/old', { archived: true, stargazers_count: 2, language: 'Java' }), rawRepo('tiennm99/gomoku', { stargazers_count: 1, language: 'JavaScript', pushed_at: '2026-05-01T00:00:00Z' })],
 };
 
 /** In-memory Storage. */
@@ -61,7 +59,7 @@ describe('github helpers', () => {
   });
 
   it('counts stars and languages over non-fork repos, archived included', () => {
-    const repos = [...BODIES[USER_REPOS], ...BODIES[USER_REPOS_2], ...BODIES[ORG_REPOS]].map(toRepo);
+    const repos = [...BODIES[USER_REPOS], ...BODIES[USER_REPOS_2]].map(toRepo);
     const data = derive(null, repos);
     expect(data.totals).toEqual({ stars: 7, repos: 3 });
     expect(data.languages).toEqual([{ name: 'Go', count: 1 }, { name: 'Java', count: 1 }, { name: 'JavaScript', count: 1 }]);
@@ -75,14 +73,14 @@ describe('loadGitHub', () => {
     const storage = memoryStorage();
     const fetchImpl = fakeFetch();
     const first = await loadGitHub({ fetchImpl, storage, now: () => 1000 });
-    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
     expect(first.status).toBe('fresh');
     expect(first.totals).toEqual({ stars: 7, repos: 3 });
     expect(first.user?.bio).toBe('A developer wants to be magician');
     expect(first.rateRemaining).toBe(50);
 
     const second = await loadGitHub({ fetchImpl, storage, now: () => 1000 + TTL_MS - 1 });
-    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
     expect(second.status).toBe('fresh');
     expect(second.asOf).toBe(1000);
   });
@@ -92,7 +90,7 @@ describe('loadGitHub', () => {
     await loadGitHub({ fetchImpl: fakeFetch(), storage, now: () => 0 });
     const fetchImpl = fakeFetch({ notModified: true });
     const result = await loadGitHub({ fetchImpl, storage, now: () => TTL_MS + 1 });
-    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
     expect(fetchImpl.mock.calls.every(([, init]) => init.headers['If-None-Match'])).toBe(true);
     expect(result.status).toBe('fresh');
     expect(result.asOf).toBe(TTL_MS + 1);
@@ -133,7 +131,7 @@ describe('loadGitHub', () => {
   it('treats a corrupted or old-format cache as none and replaces it', async () => {
     const corrupt = [
       { v: 1, fetchedAt: 0, rate: {}, entries: { [USER_URL]: { data: {} }, [USER_REPOS]: { data: 5, next: null } } },
-      { v: 1, fetchedAt: 0, rate: {}, entries: { [USER_URL]: { data: {} }, [USER_REPOS]: { data: [{ stars: 1 }], next: null }, [ORG_REPOS]: { data: [], next: null } } },
+      { v: 1, fetchedAt: 0, rate: {}, entries: { [USER_URL]: { data: {} }, [USER_REPOS]: { data: [{ stars: 1 }], next: null } } },
       { v: 1, fetchedAt: 'x', entries: null },
       [1, 2, 3],
     ];

@@ -67,7 +67,6 @@ const EXTRAS = {
     facts: ['89 posts in 2025'],
     links: [{ label: 'Store Scraper Bot', href: `#${projectAnchor('tiennm99/store-scraper-bot')}` }],
   },
-  '2026-08': { links: [{ label: 'github.com/tiennm99dev', href: links.githubOrg, external: true }] },
   2026: {
     links: [
       { label: 'Gomoku', href: `#${projectAnchor('tiennm99/gomoku')}` },

@@ -162,7 +162,7 @@
             {/each}
           </ol>
           {#if !live}
-            <p class="offline">Live GitHub activity is unavailable right now. Everything is on <a href={links.github}>github.com/tiennm99</a> and <a href={links.githubOrg}>tiennm99dev</a>.</p>
+            <p class="offline">Live GitHub activity is unavailable right now. Everything is on <a href={links.github}>github.com/tiennm99</a>.</p>
           {/if}
         {/if}
       </div>
